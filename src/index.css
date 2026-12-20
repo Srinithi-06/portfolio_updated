@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand editorial palette */
+  --color-paper: #f7f3ec;
+  --color-paper-alt: #efe9df;
+  --color-card-light: #fcfaf6;
+  --color-ink: #1c1917;
+  --color-ink-muted: #575049;
+  --color-rule: #ded6c8;
+  --color-forest: #1b4332;
+  --color-forest-mid: #2d6a4f;
+  --color-forest-soft: #e6eee9;
+  --color-terracotta: #b4532a;
+  --color-terracotta-soft: #f5e6de;
+
+  /* Dark editorial palette (obsidian olive & warm ivory) */
+  --color-obsidian: #111512;
+  --color-obsidian-alt: #161b17;
+  --color-card-dark: #19201b;
+  --color-rule-dark: #2a332d;
+  --color-sage: #74c69d;
+  --color-sand: #e0a672;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72;
+  }
+
+  ::selection {
+    background-color: #d8e6de;
+    color: #143326;
+  }
+
+  .dark ::selection {
+    background-color: rgba(116, 198, 157, 0.28);
+    color: #f7f3ec;
+  }
+}
+
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 236, 225, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 236, 225, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  section {
+    break-inside: avoid;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
